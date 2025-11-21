@@ -1,0 +1,208 @@
+/* styles.css */
+:root {
+    --color-dark-blue: #2c3e50;
+    --color-light-gray: #f4f4f4;
+    --color-button-blue: #007bff;
+    --color-code-bg: #eee;
+    --color-text-dark: #333;
+    --primary: #1e3a8a; /* Biru Navy Elegan */
+      --secondary: #3b82f6; /* Biru Cerah */
+      --light: #e0ecff;
+      --text: #0f172a;
+      --radius: 22px;
+      --shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* Reset dan Pengaturan Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+      background:#f7faff;
+
+    /* Flexbox untuk memastikan footer selalu di bawah */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header & Footer Konsisten */
+.header{
+    background-color: #1E3A8A;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+.footer{
+      text-align:center;
+      padding:40px;
+      background:var(--primary);
+      color:#f7faff;
+      margin-top:50px;
+    }   
+header{
+      width:100%;
+      padding:20px 40px;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      box-shadow:var(--shadow);
+    }
+
+    .logo{
+      font-size:26px;
+      font-weight:700;
+      letter-spacing:-1px;
+    }
+
+    nav a{
+      margin-left:25px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:500;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+        .footer{
+      text-align:center;
+      padding:40px;
+      background:var(--primary);
+      color:#f7faff;
+      margin-top:50px;
+    }
+    /* Responsifitas Tombol */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Konten Utama */
+.main-content {
+    flex: 1; /* Konten akan mengisi ruang tersisa */
+    padding: 50px 5%;
+    max-width: 1200px;
+    margin: 0 auto; /* Tengah di layar besar */
+}
+
+/* Tombol */
+.btn {
+    display: inline-block;
+    background-color: var(--color-button-blue);
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    white-space: nowrap; /* Mencegah tombol putus baris */
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* Responsifitas Tombol */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+/* Gaya Tabel Materi */
+.material-section h3 {
+    color: var(--color-text-dark);
+    font-size: 1.8rem;
+    margin: 40px 0 20px 0;
+}
+
+.material-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.material-section th {
+    background-color: var(--color-dark-blue);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.material-section td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    background-color: white;
+}
+
+.material-section tr:nth-child(even) td {
+    background-color: #f9f9f9;
+}
+
+/* Gaya Blok Kode */
+.code-example {
+    background-color: var(--color-code-bg);
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-top: 15px;
+    overflow-x: auto;
+    text-align: left;
+}
+
+.code-example code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: var(--color-text-dark);
+    white-space: pre;
+}
+
+/* Media Queries untuk Responsifitas */
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    .header p {
+        font-size: 1rem;
+    }
+    .main-content {
+        padding: 30px 3%;
+    }
+    .btn {
+        padding: 10px 15px;
+    }
+    .button-container {
+        gap: 10px;
+    }
+}
+
+.selector{
+    width: 700px;
+}
+.warna{
+    width: 580px;
+}
+
+.operasi{
+    width: 600px;
+}

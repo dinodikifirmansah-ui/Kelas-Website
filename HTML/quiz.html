@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis HTML Dasar</title>
+  <style>
+    /* Mengubah gradient body untuk tampilan yang lebih cerah dan modern */
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* Gradient Biru Lebih Dinamis */
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e40af 100%); 
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 40px;
+      position: relative;
+    }
+
+    .mascot {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      display: block;
+    }
+
+    h1 {
+      text-align: center;
+      /* Warna H1 diperbarui */
+      color: #007bff;
+      margin: 0 0 10px 0;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #007bff; /* Warna fokus diperbarui */
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      /* Gradient tombol diperbarui */
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e40af 100%); 
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      /* Box shadow diperbarui */
+      box-shadow: 0 10px 30px rgba(0, 123, 255, 0.4); 
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      /* Gradient avatar diperbarui */
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e40af 100%); 
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .timer-container {
+      position: relative;
+      width: 60px;
+      height: 60px;
+    }
+
+    .timer-circle {
+      transform: rotate(-90deg);
+    }
+
+    .timer-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-weight: bold;
+      color: #007bff; /* Warna timer diperbarui */
+      font-size: 16px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      /* Gradient progress bar diperbarui */
+      background: linear-gradient(90deg, #4facfe 0%, #007bff 100%); 
+      transition: width 0.3s;
+    }
+
+    .question-card {
+      background: #f8f9ff;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .question-number {
+      color: #007bff; /* Warna diperbarui */
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      color: #333;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-btn {
+      padding: 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: left;
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+      position: relative; 
+    }
+
+    .option-btn:hover {
+      border-color: #007bff; /* Warna hover diperbarui */
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+    }
+
+    .option-btn.selected {
+      border-color: #007bff; /* Warna selected diperbarui */
+      background: #f0f4ff;
+    }
+
+    .option-btn.correct {
+      border-color: #4caf50;
+      background: #e8f5e9;
+    }
+
+    .option-btn.incorrect {
+      border-color: #f44336;
+      background: #ffebee;
+    }
+
+    .result-card {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .result-score {
+      font-size: 72px;
+      font-weight: bold;
+      /* Gradient score diperbarui */
+      background: linear-gradient(135deg, #4facfe 0%, #007bff 100%); 
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 20px 0;
+    }
+
+    .result-message {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .result-detail {
+      color: #666;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .result-score {
+        font-size: 56px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container"><div id="welcomePage">
+    <svg class="mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="35" r="25" fill="#4facfe" /> <circle cx="42" cy="32" r="4" fill="white" /> <circle cx="58" cy="32" r="4" fill="white" /> <path d="M 40 42 Q 50 48 60 42" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" /> <rect x="30" y="55" width="40" height="35" rx="8" fill="#007bff" /> <rect x="25" y="60" width="10" height="25" rx="5" fill="#007bff" /> <rect x="65" y="60" width="10" height="25" rx="5" fill="#007bff" /> <text x="50" y="75" font-size="20" fill="white" text-anchor="middle">
+      &lt;/&gt;
+      </text>
+    </svg>
+    <h1 id="quizTitle">Kuis HTML Dasar</h1>
+    <p class="subtitle" id="welcomeMessage">Uji pengetahuan HTML kamu dengan 10 soal pilihan ganda!</p>
+    <div class="input-group"><label for="userName">Nama Kamu:</label> <input type="text" id="userName" placeholder="Masukkan nama kamu">
+    </div><button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis 🚀</button>
+    <button class="btn btn-secondary" onclick="goBackToPreviousPage()" style="margin-top: 10px;">⬅ Kembali ke Halaman Sebelumnya</button>
+   </div><div id="quizPage" class="hidden">
+    <div class="quiz-header">
+     <div class="user-info">
+      <div class="user-avatar" id="userAvatar"></div><span class="user-name" id="displayName"></span>
+     </div>
+     <div class="timer-container">
+      <svg width="60" height="60"><circle class="timer-circle" cx="30" cy="30" r="26" fill="none" stroke="#e0e0e0" stroke-width="4" /> <circle id="timerCircle" class="timer-circle" cx="30" cy="30" r="26" fill="none" stroke="#007bff" stroke-width="4" stroke-dasharray="163.36" stroke-dashoffset="0" />
+      </svg>
+      <div class="timer-text" id="timerText">
+       30
+      </div>
+     </div>
+    </div>
+    <div class="progress-bar">
+     <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <div class="question-card">
+     <div class="question-number" id="questionNumber">
+      Pertanyaan 1 dari 10
+     </div>
+     <div class="question-text" id="questionText"></div>
+    </div>
+    <div class="options-grid" id="optionsContainer"></div><button class="btn btn-secondary" onclick="goBack()">⬅ Kembali</button>
+   </div><div id="resultPage" class="hidden">
+    <svg class="mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="35" r="25" fill="#4facfe" /> <circle cx="42" cy="32" r="4" fill="white" /> <circle cx="58" cy="32" r="4" fill="white" /> <path d="M 38 40 Q 50 50 62 40" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" /> <rect x="30" y="55" width="40" height="35" rx="8" fill="#007bff" /> <text x="50" y="75" font-size="24" fill="white" text-anchor="middle">
+      🎉
+      </text>
+    </svg>
+    <div class="result-message" id="resultMessage">
+     Selamat!
+    </div>
+    <div class="result-score" id="resultScore">
+     0
+    </div>
+    <div class="result-detail" id="resultDetail">
+     Kamu menjawab 0 dari 10 soal dengan benar
+    </div><button class="btn btn-primary" id="nextButton" onclick="nextMaterial()">Lanjut ke Materi Selanjutnya 📚</button> <button class="btn btn-secondary" onclick="retryQuiz()">Ulangi Kuis 🔄</button> <button class="btn btn-secondary" onclick="goToHome()">Kembali ke Awal 🏠</button>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      quiz_title: "Kuis HTML Dasar",
+      welcome_message: "Uji pengetahuan HTML kamu dengan 10 soal pilihan ganda!",
+      pass_message: "Selamat! Kamu Lulus!",
+      fail_message: "Yuk Belajar Lagi!"
+    };
+
+    let config = { ...defaultConfig };
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...newConfig };
+          document.getElementById('quizTitle').textContent = config.quiz_title || defaultConfig.quiz_title;
+          document.getElementById('welcomeMessage').textContent = config.welcome_message || defaultConfig.welcome_message;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+          ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+          ["pass_message", config.pass_message || defaultConfig.pass_message],
+          ["fail_message", config.fail_message || defaultConfig.fail_message]
+        ])
+      });
+    }
+
+    const questions = [
+      {
+        question: "Apa fungsi utama dari tag <head> dalam HTML?",
+        options: ["Menampilkan konten di halaman", "Menyimpan metadata dokumen", "Membuat paragraf", "Menambahkan gambar"],
+        correct: 1
+      },
+      {
+        question: "Tag apa yang digunakan untuk membuat paragraf?",
+        options: ["<paragraph>", "<p>", "<para>", "<text>"],
+        correct: 1
+      },
+      {
+        question: "Fungsi tag <body> adalah?",
+        options: ["Menyimpan metadata", "Menampilkan konten halaman", "Membuat judul", "Menambahkan style"],
+        correct: 1
+      },
+      {
+        question: "Tag heading terbesar dalam HTML adalah?",
+        options: ["<h6>", "<h3>", "<h1>", "<head>"],
+        correct: 2
+      },
+      {
+        question: "Atribut apa yang wajib ada pada tag <img>?",
+        options: ["title", "src", "alt", "width"],
+        correct: 1
+      },
+      {
+        question: "Tag <a> digunakan untuk?",
+        options: ["Membuat tabel", "Membuat link", "Menambahkan gambar", "Membuat daftar"],
+        correct: 1
+      },
+      {
+        question: "Tag <div> berfungsi sebagai?",
+        options: ["Membuat link", "Container atau wadah", "Menambahkan video", "Membuat form"],
+        correct: 1
+      },
+      {
+        question: "Atribut href digunakan pada tag?",
+        options: ["<img>", "<div>", "<a>", "<p>"],
+        correct: 2
+      },
+      {
+        question: "Tag <h6> adalah heading level?",
+        options: ["Terbesar", "Terkecil", "Sedang", "Tidak ada"],
+        correct: 1
+      },
+      {
+        question: "Alt attribute pada <img> berguna untuk?",
+        options: ["Mengatur ukuran", "Teks alternatif gambar", "Menambah border", "Mengatur posisi"],
+        correct: 1
+      }
+    ];
+
+    let currentUser = "";
+    let shuffledQuestions = [];
+    let currentQuestion = 0;
+    let score = 0;
+    let timeLeft = 30;
+    let timerInterval = null;
+    let isAnswered = false; 
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+
+    function startQuiz() {
+      const userNameInput = document.getElementById('userName');
+      const userName = userNameInput.value.trim();
+      if (!userName) {
+        userNameInput.style.borderColor = '#f44336';
+        return;
+      }
+      userNameInput.style.borderColor = '#e0e0e0'; 
+
+      currentUser = userName;
+      shuffledQuestions = shuffleArray(questions);
+      currentQuestion = 0;
+      score = 0;
+
+      document.getElementById('welcomePage').classList.add('hidden');
+      document.getElementById('quizPage').classList.remove('hidden');
+      
+      document.getElementById('displayName').textContent = currentUser;
+      document.getElementById('userAvatar').textContent = currentUser.charAt(0).toUpperCase();
+
+      loadQuestion();
+    }
+
+    function goBackToPreviousPage() {
+  // Menggunakan fungsi bawaan browser untuk kembali ke halaman sebelumnya
+  window.history.back();
+}
+
+    function loadQuestion() {
+      if (currentQuestion >= shuffledQuestions.length) {
+        showResults();
+        return;
+      }
+      
+      isAnswered = false;
+
+      const q = shuffledQuestions[currentQuestion];
+      document.getElementById('questionNumber').textContent = `Pertanyaan ${currentQuestion + 1} dari ${shuffledQuestions.length}`;
+      document.getElementById('questionText').textContent = q.question;
+
+      const progress = ((currentQuestion) / shuffledQuestions.length) * 100; 
+      document.getElementById('progressBar').style.width = progress + '%';
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      const optionsWithIndex = q.options.map((opt, idx) => ({ text: opt, originalIndex: idx }));
+      const shuffledOptions = shuffleArray(optionsWithIndex);
+
+      shuffledOptions.forEach((option) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = option.text;
+        btn.setAttribute('data-original-index', option.originalIndex);
+        btn.onclick = (e) => selectAnswer(e.target, option.originalIndex, q.correct);
+        optionsContainer.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function startTimer() {
+      timeLeft = 30;
+      document.getElementById('timerText').textContent = timeLeft;
+      
+      const circumference = 2 * Math.PI * 26;
+      document.getElementById('timerCircle').style.strokeDashoffset = 0; 
+      
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('timerText').textContent = timeLeft;
+        
+        const offset = circumference - (timeLeft / 30) * circumference;
+        document.getElementById('timerCircle').style.strokeDashoffset = offset;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          selectAnswer(null, -1, shuffledQuestions[currentQuestion].correct); 
+        }
+      }, 1000);
+    }
+
+    function selectAnswer(selectedButton, selectedIndex, correctIndex) {
+      if (isAnswered) return;
+      isAnswered = true;
+      clearInterval(timerInterval);
+
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        const originalIndex = parseInt(btn.getAttribute('data-original-index'));
+        
+        if (originalIndex === correctIndex) {
+          btn.classList.add('correct');
+        }
+        
+        if (selectedButton && btn === selectedButton && selectedIndex !== correctIndex) {
+          btn.classList.add('incorrect');
+        }
+      });
+      
+      if (selectedIndex === correctIndex) {
+        score++;
+        if(selectedButton) selectedButton.classList.add('correct');
+      } else if (selectedButton) {
+        selectedButton.classList.add('incorrect');
+      }
+
+      setTimeout(() => {
+        currentQuestion++;
+        loadQuestion();
+      }, 1500);
+    }
+
+    function showResults() {
+      document.getElementById('quizPage').classList.add('hidden');
+      document.getElementById('resultPage').classList.remove('hidden');
+
+      const percentage = (score / shuffledQuestions.length) * 100;
+      document.getElementById('resultScore').textContent = `${Math.round(percentage)}%`; 
+      document.getElementById('resultDetail').textContent = `Kamu menjawab ${score} dari ${shuffledQuestions.length} soal dengan benar`;
+
+      if (percentage >= 70) {
+        document.getElementById('resultMessage').textContent = config.pass_message || defaultConfig.pass_message;
+        document.getElementById('nextButton').classList.remove('hidden');
+      } else {
+        document.getElementById('resultMessage').textContent = config.fail_message || defaultConfig.fail_message;
+        document.getElementById('nextButton').classList.add('hidden');
+      }
+    }
+
+    function retryQuiz() {
+      shuffledQuestions = shuffleArray(questions);
+      currentQuestion = 0;
+      score = 0;
+
+      document.getElementById('resultPage').classList.add('hidden');
+      document.getElementById('quizPage').classList.remove('hidden');
+
+      loadQuestion();
+    }
+
+    function goToHome() {
+      clearInterval(timerInterval);
+      document.getElementById('resultPage').classList.add('hidden');
+      document.getElementById('quizPage').classList.add('hidden');
+      document.getElementById('welcomePage').classList.remove('hidden');
+      document.getElementById('userName').value = '';
+    }
+
+    function goBack() {
+      clearInterval(timerInterval);
+      
+      const existingBackdrop = document.getElementById('backdrop');
+      if (existingBackdrop) existingBackdrop.remove();
+
+      const confirmDiv = document.createElement('div');
+      confirmDiv.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 24px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 1000; text-align: center;';
+      confirmDiv.innerHTML = `
+        <p style="margin-bottom: 20px; font-size: 16px; color: #333;">Yakin ingin kembali? Progress akan **hilang**.</p>
+        <button onclick="confirmBack()" class="btn btn-primary" style="margin: 5px; width: 45%;">Ya, Kembali</button>
+        <button onclick="cancelBack()" class="btn btn-secondary" style="margin: 5px; width: 45%;">Batal</button>
+      `;
+      document.body.appendChild(confirmDiv);
+      
+      const backdrop = document.createElement('div');
+      backdrop.id = 'backdrop';
+      backdrop.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999;';
+      document.body.appendChild(backdrop);
+      
+      window.confirmDiv = confirmDiv;
+    }
+
+    function confirmBack() {
+      document.body.removeChild(window.confirmDiv);
+      document.getElementById('backdrop').remove();
+      goToHome();
+    }
+
+    function cancelBack() {
+      document.body.removeChild(window.confirmDiv);
+      document.getElementById('backdrop').remove();
+      startTimer();
+      isAnswered = false; 
+    }
+
+    function nextMaterial() {
+      // **PERUBAHAN UTAMA DI SINI**
+      // Ganti URL ini dengan link materi selanjutnya yang Anda inginkan (misalnya, materi CSS)
+      const nextMaterialURL = '../CSS/matericss.html'; 
+      
+      // Mengarahkan pengguna ke URL baru di tab yang sama.
+      window.location.href = nextMaterialURL;
+      
+      // Untuk tujuan demo, Anda bisa menggunakan alert atau log jika ingin melihat perubahannya tanpa navigasi:
+      // alert(`Selamat ${currentUser}! Anda akan diarahkan ke: ${nextMaterialURL}`);
+    }
+
+    // Fungsi closeMessage sudah tidak diperlukan karena kita langsung navigasi di nextMaterial()
+    /*
+    function closeMessage() {
+      document.body.removeChild(window.messageDiv);
+      document.getElementById('messageBackdrop').remove();
+    }
+    */
+  </script>
+ </body>
+</html>

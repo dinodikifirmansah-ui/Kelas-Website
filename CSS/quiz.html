@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Quiz Interaktif</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e40af 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            text-align: center;
+        }
+
+        .mascot {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .welcome-screen h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .welcome-screen p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e40af 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background: #e0e0e0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Quiz Screen */
+        .quiz-screen, .result-screen {
+            display: none;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #1e40af 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .timer-circle {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+
+        .timer-circle svg {
+            transform: rotate(-90deg);
+        }
+
+        .timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 6px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .question-card {
+            background: #f8f9ff;
+            color: #333;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            background: white;
+            color: #333;
+            border: 2px solid #e0e0e0;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            position: relative;
+        }
+
+        .option-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .option-btn.correct {
+            background: #e8f5e9;
+            color: #388e3c;
+            border-color: #4caf50;
+        }
+
+        .option-btn.incorrect {
+            background: #ffebee;
+            color: #d32f2f;
+            border-color: #f44336;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 1;
+        }
+
+        .navigation-btns {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .navigation-btns .btn, .navigation-btns .btn-back {
+            width: 100%;
+        }
+        
+        @media (min-width: 500px) {
+            .navigation-btns .btn, .navigation-btns .btn-back {
+                width: auto;
+                flex-grow: 1;
+            }
+            .navigation-btns {
+                justify-content: flex-end;
+            }
+            .btn-back {
+                order: -1;
+            }
+        }
+
+        .btn-back {
+            background: #6c757d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .btn-back:hover {
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.6);
+        }
+
+        /* Result Screen */
+        .result-screen {
+            text-align: center;
+        }
+
+        .result-mascot {
+            font-size: 80px;
+            margin-bottom: 16px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        .result-screen h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        .score-display {
+            font-size: 64px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .result-message {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 32px;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .result-actions .btn {
+            width: 100%;
+            max-width: 250px;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 24px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-screen h1 {
+                font-size: 28px;
+            }
+
+            .navigation-btns .btn, .navigation-btns .btn-back {
+                width: 100%;
+                order: 0;
+            }
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+    <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+    <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="mascot">
+                🎨
+            </div>
+            <h1 id="quizTitle">CSS Quiz Interaktif</h1>
+            <p id="welcomeMessage">Uji kemampuan CSS Anda! Jawab 10 soal dan raih nilai minimal 70 untuk lanjut ke materi berikutnya.</p>
+            <div class="input-group">
+                <label for="userName">Nama Anda:</label> 
+                <input type="text" id="userName" placeholder="Masukkan nama Anda" required maxlength="50">
+            </div>
+            <button class="btn" type="button" onclick="startQuiz()">Mulai Kuis 🚀</button>
+            <button class="btn btn-secondary" onclick="goBackToPreviousPage()" style="margin-top: 10px;">⬅ Kembali ke Halaman Sebelumnya</button>
+        </div>
+
+        <div class="quiz-screen" id="quizScreen">
+            <div class="quiz-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">
+                        👤
+                    </div>
+                    <div class="user-name" id="displayName"></div>
+                </div>
+                <div class="timer-circle">
+                    <svg width="60" height="60">
+                        <circle cx="30" cy="30" r="26" fill="none" stroke="#e0e0e0" stroke-width="4" /> 
+                        <circle id="timerCircle" cx="30" cy="30" r="26" fill="none" stroke="#667eea" stroke-width="4" stroke-dasharray="163.36" stroke-dashoffset="0" />
+                    </svg>
+                    <div class="timer-text" id="timerText">
+                        30
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="question-card">
+                <div class="question-number" id="questionNumber">
+                    Soal 1 dari 10
+                </div>
+                <div class="question-text" id="questionText"></div>
+            </div>
+            <div class="options-grid" id="optionsGrid"></div>
+            <div class="navigation-btns">
+                <button class="btn btn-back" type="button" onclick="backToHome()">⬅ Berhenti & Kembali</button> 
+                <button class="btn" type="button" id="nextBtn" onclick="nextQuestion()" style="display: none;">Lanjut Soal Berikutnya ➡️</button>
+            </div>
+        </div>
+
+        <div class="result-screen" id="resultScreen">
+            <div class="result-mascot" id="resultMascot">
+                🎉
+            </div>
+            <h2 id="resultTitle">Selamat!</h2>
+            <div class="score-display" id="scoreDisplay">
+                0%
+            </div>
+            <div class="result-message" id="resultMessage">
+                Anda telah menyelesaikan kuis!
+            </div>
+            <div class="result-actions">
+                <button class="btn btn-secondary" type="button" onclick="retryQuiz()">Ulangi Kuis 🔄</button> 
+                <button class="btn" type="button" id="nextMaterialBtn" style="display: none;" onclick="nextMaterial()">Lanjut ke Materi Selanjutnya 🎓</button> 
+                <button class="btn btn-back" type="button" onclick="backToHome()">Kembali ke Awal 🏠</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const questions = [
+            {
+                question: "Apa fungsi selektor 'class' dalam CSS?",
+                options: [
+                    "Memilih satu elemen dengan ID unik",
+                    "Memilih beberapa elemen dengan nama class yang sama",
+                    "Memilih semua elemen di halaman",
+                    "Memilih elemen berdasarkan tag HTML"
+                ],
+                correct: 1
+            },
+            {
+                question: "Bagaimana cara menulis selektor ID dalam CSS?",
+                options: [
+                    "Dengan tanda titik (.) sebelum nama ID",
+                    "Dengan tanda pagar (#) sebelum nama ID",
+                    "Langsung menulis nama ID",
+                    "Dengan tanda @ sebelum nama ID"
+                ],
+                correct: 1
+            },
+            {
+                question: "Properti CSS apa yang digunakan untuk mengubah warna teks?",
+                options: [
+                    "text-color",
+                    "font-color",
+                    "color",
+                    "text-style"
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa perbedaan antara padding dan margin?",
+                options: [
+                    "Padding untuk jarak luar, margin untuk jarak dalam",
+                    "Padding untuk jarak dalam, margin untuk jarak luar",
+                    "Keduanya sama saja",
+                    "Padding untuk teks, margin untuk gambar"
+                ],
+                correct: 1
+            },
+            {
+                question: "Bagaimana cara menulis CSS internal?",
+                options: [
+                    "Di file .css terpisah",
+                    "Di dalam tag <style> di head HTML",
+                    "Langsung di atribut style elemen",
+                    "Di file JavaScript"
+                ],
+                correct: 1
+            },
+            {
+                question: "Properti display: flex digunakan untuk?",
+                options: [
+                    "Menyembunyikan elemen",
+                    "Membuat layout fleksibel",
+                    "Mengubah warna background",
+                    "Menambah margin otomatis"
+                ],
+                correct: 1
+            },
+            {
+                question: "Bagaimana cara menulis CSS inline?",
+                options: [
+                    "Di file eksternal .css",
+                    "Di tag <style> di head",
+                    "Langsung di atribut style='...' pada elemen HTML",
+                    "Di tag <script>"
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa fungsi properti background-color?",
+                options: [
+                    "Mengubah warna teks",
+                    "Mengubah warna latar belakang elemen",
+                    "Menambah gambar background",
+                    "Mengubah warna border"
+                ],
+                correct: 1
+            },
+            {
+                question: "Selektor mana yang memilih semua elemen <p>?",
+                options: [
+                    ".p",
+                    "#p",
+                    "p",
+                    "*p"
+                ],
+                correct: 2
+            },
+            {
+                question: "Cara menghubungkan file CSS eksternal ke HTML?",
+                options: [
+                    "<link rel='stylesheet' href='style.css'>",
+                    "<css src='style.css'>",
+                    "<style src='style.css'>",
+                    "<script src='style.css'>"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userName = "";
+        let isAnswered = false;
+        let timeLeft = 30;
+        let timerInterval;
+        let shuffledQuestions = [];
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById('userName');
+            const userNameValue = nameInput.value.trim();
+            
+            const existingMessage = document.querySelector('.welcome-screen > div[style*="background: #f44336"]');
+            if (existingMessage) existingMessage.remove();
+
+            if (!userNameValue) {
+                const message = document.createElement('div');
+                message.textContent = 'Mohon masukkan nama Anda terlebih dahulu!';
+                message.style.cssText = 'background: #f44336; color: white; padding: 12px; border-radius: 8px; margin-top: 16px; font-weight: 600;';
+                document.querySelector('.welcome-screen').appendChild(message);
+                setTimeout(() => message.remove(), 3000);
+                return;
+            }
+
+            userName = userNameValue;
+            document.getElementById('displayName').textContent = userName;
+            document.getElementById('userAvatar').textContent = userName.charAt(0).toUpperCase();
+            
+            shuffledQuestions = shuffleArray(questions);
+            currentQuestion = 0;
+            score = 0;
+            
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            
+            loadQuestion();
+        }
+
+        function goBackToPreviousPage() {
+  // Menggunakan fungsi bawaan browser untuk kembali ke halaman sebelumnya
+  window.history.back();
+}
+
+        function loadQuestion() {
+            if (currentQuestion >= shuffledQuestions.length) {
+                showResults();
+                return;
+            }
+            
+            isAnswered = false;
+
+            const q = shuffledQuestions[currentQuestion];
+            document.getElementById('questionNumber').textContent = `Soal ${currentQuestion + 1} dari ${shuffledQuestions.length}`;
+            document.getElementById('questionText').textContent = q.question;
+            
+            document.getElementById('progressFill').style.width = `${((currentQuestion) / shuffledQuestions.length) * 100}%`;
+
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.innerHTML = '';
+            
+            const optionsWithIndex = q.options.map((opt, idx) => ({ text: opt, originalIndex: idx }));
+            const shuffledOptions = shuffleArray(optionsWithIndex);
+
+            shuffledOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.type = 'button'; // Penambahan type="button"
+                btn.textContent = option.text;
+                btn.setAttribute('data-original-index', option.originalIndex); 
+                btn.onclick = (e) => selectAnswer(e.target, option.originalIndex);
+                optionsGrid.appendChild(btn);
+            });
+
+            document.getElementById('nextBtn').style.display = 'none';
+            startTimer();
+        }
+
+        function selectAnswer(selectedButton, selectedOriginalIndex) {
+            if (isAnswered) return;
+            isAnswered = true; 
+            clearInterval(timerInterval);
+
+            const q = shuffledQuestions[currentQuestion];
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            buttons.forEach(btn => btn.disabled = true);
+            
+            if (selectedOriginalIndex === q.correct) {
+                selectedButton.classList.add('correct');
+                score++;
+            } else {
+                selectedButton.classList.add('incorrect');
+                buttons.forEach(btn => {
+                    if (parseInt(btn.getAttribute('data-original-index')) === q.correct) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 30;
+            
+            const circumference = 2 * Math.PI * 26;
+            document.getElementById('timerCircle').style.strokeDasharray = circumference;
+            document.getElementById('timerCircle').style.strokeDashoffset = 0;
+            
+            updateTimer();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                const offset = circumference * (1 - (timeLeft / 30));
+                document.getElementById('timerCircle').style.strokeDashoffset = offset;
+                
+                updateTimer();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    
+                    if (!isAnswered) {
+                        isAnswered = true;
+                        const buttons = document.querySelectorAll('.option-btn');
+                        const q = shuffledQuestions[currentQuestion];
+                        
+                        buttons.forEach(btn => {
+                            btn.disabled = true;
+                            if (parseInt(btn.getAttribute('data-original-index')) === q.correct) {
+                                btn.classList.add('correct');
+                            }
+                        });
+                        
+                        document.getElementById('nextBtn').style.display = 'inline-block';
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimer() {
+            document.getElementById('timerText').textContent = timeLeft < 10 ? `0${timeLeft}` : timeLeft;
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'block';
+
+            const percentage = Math.round((score / shuffledQuestions.length) * 100);
+            document.getElementById('scoreDisplay').textContent = `${percentage}%`;
+            
+            const passingMessage = config.passing_message || defaultConfig.passing_message;
+            const failMessage = config.fail_message || defaultConfig.fail_message;
+            
+            if (percentage >= 70) {
+                document.getElementById('resultMascot').textContent = '🎉';
+                document.getElementById('resultTitle').textContent = 'Luar Biasa!';
+                document.getElementById('resultMessage').textContent = `${passingMessage} Anda menjawab ${score} dari ${shuffledQuestions.length} soal dengan benar.`;
+                document.getElementById('nextMaterialBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('resultMascot').textContent = '📚';
+                document.getElementById('resultTitle').textContent = 'Tetap Semangat!';
+                document.getElementById('resultMessage').textContent = `${failMessage} Anda perlu belajar lagi. Skor Anda: ${score} dari ${shuffledQuestions.length} soal.`;
+                document.getElementById('nextMaterialBtn').style.display = 'none';
+            }
+        }
+
+        function retryQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            shuffledQuestions = shuffleArray(questions);
+            
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('quizScreen').style.display = 'block';
+            
+            loadQuestion();
+        }
+
+        function backToHome() {
+            clearInterval(timerInterval);
+            currentQuestion = 0;
+            score = 0;
+            
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            document.getElementById('userName').value = '';
+        }
+
+        function nextMaterial() {
+            window.location.href = '../JS/materijs.html'; 
+        }
+
+        const defaultConfig = {
+            quiz_title: "CSS Quiz Interaktif",
+            welcome_message: "Uji kemampuan CSS Anda! Jawab 10 soal dan raih nilai minimal 70 untuk lanjut ke materi berikutnya.",
+            passing_message: "Selamat! Anda lulus!",
+            fail_message: "Semangat! Mari belajar lagi!"
+        };
+        
+        let config = { ...defaultConfig };
+
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: async (newConfig) => {
+                    config = { ...newConfig };
+                    document.getElementById('quizTitle').textContent = config.quiz_title || defaultConfig.quiz_title;
+                    document.getElementById('welcomeMessage').textContent = config.welcome_message || defaultConfig.welcome_message;
+                    if (document.getElementById('resultScreen').style.display === 'block') {
+                        showResults();
+                    }
+                },
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+                    ["welcome_message", config.welcome_message || defaultConfig.welcome_message],
+                    ["passing_message", config.passing_message || defaultConfig.passing_message],
+                    ["fail_message", config.fail_message || defaultConfig.fail_message]
+                ])
+            });
+        }
+    </script>
+</body>
+</html>

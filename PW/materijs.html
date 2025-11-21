@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar JavaScript Dasar</title>
+    <style>
+        /* Variabel Warna (Konsisten dengan DASAR_CSS.html) */
+        :root {
+            --color-dark-blue: #2c3e50;
+            --color-light-gray: #f4f4f4;
+            --color-button-blue: #007bff;
+            --color-code-bg: #eee;
+            --color-text-dark: #333;
+        }
+
+        /* Reset dan Pengaturan Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--color-light-gray);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: var(--color-text-dark);
+        }
+
+        /* Header (Biru Tua) */
+        header {
+            background-color: #1E3A8A;
+            color: white;
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header .deskripsi {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Tombol Navigasi di Header */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Menggunakan <a> untuk navigasi, dengan gaya tombol */
+        .btn-navigate {
+            background-color: var(--color-button-blue);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none; /* Penting untuk <a> */
+            transition: background-color 0.3s ease, transform 0.1s;
+        }
+
+        .btn-navigate:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        /* Konten Utama (Abu-abu Muda) */
+        main {
+            flex: 1; 
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        main section {
+            margin-bottom: 40px;
+            padding: 20px 0;
+            background-color: white; /* Memberi latar putih pada section agar konten lebih jelas */
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        main h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2980b9; /* Biru yang lebih cerah untuk judul bagian */
+        }
+
+        main p {
+            margin-bottom: 15px;
+        }
+        
+        /* Styling untuk Daftar Bernomor */
+        ol {
+            margin-left: 20px;
+        }
+        ol li {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* Gaya Kode */
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #c0392b; /* Warna merah untuk kode inline */
+        }
+
+        pre {
+            background-color: var(--color-code-bg); /* #eee */
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #34495e; /* Warna teks gelap untuk blok kode */
+            margin: 10px 0 20px 0;
+            white-space: pre-wrap; /* Mengatasi baris panjang */
+        }
+        
+        pre code {
+            color: #34495e; /* Mengubah warna kode di dalam blok pre */
+        }
+        
+        /* Styling untuk Tombol Demo Interaktif */
+        section button {
+            background-color: var(--color-button-blue);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        section button:hover {
+            background-color: #0056b3;
+        }
+        
+        /* Gaya Ringkasan */
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        
+        ul li {
+            background-color: #f9f9f9;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border-left: 4px solid var(--color-button-blue);
+        }
+
+        /* Footer (Biru Tua) */
+        footer {
+            background-color: #1E3A8A;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsifitas */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            main section {
+                padding: 20px;
+            }
+            .btn-container {
+                gap: 10px;
+            }
+            .btn-navigate {
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Belajar JavaScript Dasar</h1>
+    <p class="deskripsi">Halaman ini menjelaskan JavaScript dasar, penulisan, event, DOM, innerHTML, dan onclick</p>
+
+    <!-- Navigasi Tombol di Header -->
+    
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: PENGERTIAN ================== -->
+    <section>
+        <h2>📌 1. Pengertian JavaScript</h2>
+        <p>JavaScript adalah bahasa pemrograman yang berjalan di sisi klien (browser) untuk membuat halaman web interaktif dan dinamis.</p>
+        <p>Contoh penggunaan: membuat animasi, memanipulasi HTML, merespons klik tombol, dan efek interaktif lainnya.</p>
+    </section>
+
+    <!-- ================== BAGIAN 2: PENULISAN JS ================== -->
+    <section>
+        <h2>📌 2. Cara Penulisan JavaScript</h2>
+        <p>Ada 3 cara menulis JavaScript:</p>
+        <ol>
+            <li>
+                <b>External</b>: di file terpisah (misal <code>script.js</code>)
+                <pre>&lt;script src="script.js"&gt;&lt;/script&gt;</pre>
+            </li>
+
+            <li>
+                <b>Internal</b>: di dalam tag &lt;script&gt; langsung di HTML
+                <pre>
+&lt;script&gt;
+// Untuk demonstrasi konsep internal JS
+console.log("Hallo!"); 
+&lt;/script&gt;
+                </pre>
+            </li>
+
+            <li>
+                <b>Inline</b>: langsung di atribut HTML
+                <pre>
+&lt;button onclick="console.log('Sudah diklik!')"&gt;KLIK TOMBOL&lt;/button&gt;
+                </pre>
+            </li>
+        </ol>
+        <p class="text-xs text-gray-500">Catatan: Penggunaan fungsi seperti `alert()` pada penulisan internal/inline hanya untuk ilustrasi konsep dan mungkin dibatasi pada lingkungan ini.</p>
+    </section>
+
+    <!-- ================== BAGIAN 3: VARIABLE ================== -->
+    <section>
+        <h2>📌 3. Variable</h2>
+        <p>Variable digunakan untuk menyimpan data seperti teks, angka, atau boolean. Gunakan <code>let</code> atau <code>const</code> untuk praktik terbaik:</p>
+        <pre>
+&lt;script&gt;
+let nama = "Andi";
+let umur = 16;
+let isStudent = true;
+console.log("Nama:", nama);
+console.log("Umur:", umur);
+console.log("Status Pelajar:", isStudent);
+&lt;/script&gt;
+        </pre>
+    </section>
+
+    <!-- ================== BAGIAN 4: EVENT & ONCLICK (dengan addEventListener) ================== -->
+    <section>
+        <h2>📌 4. Event & Onclick</h2>
+        <p>Event adalah aksi pengguna yang bisa ditangkap oleh JS, seperti klik tombol. <code>onclick</code> adalah event handler dasar. Demo di bawah menggunakan `addEventListener` untuk praktik yang lebih baik.</p>
+        <button id="btnClick">Klik Saya!</button>
+        <p id="hasilEvent" style="font-weight: bold; color: #2ecc71; margin-top: 10px;">Status: Menunggu klik...</p>
+
+        <script>
+            // Pastikan elemen sudah dimuat sebelum menambahkan listener
+            document.getElementById("btnClick").addEventListener("click", function() {
+                document.getElementById("hasilEvent").innerText = "Tombol berhasil diklik! (Menggunakan addEventListener)";
+            });
+        </script>
+    </section>
+
+    <!-- ================== BAGIAN 5: MANIPULASI DOM & INNERHTML ================== -->
+    <section>
+        <h2>📌 5. Manipulasi DOM & innerHTML</h2>
+        <p>DOM (Document Object Model) adalah representasi terstruktur dari dokumen HTML. <code>innerHTML</code> adalah properti untuk mengambil atau mengubah isi HTML dari elemen.</p>
+        <p id="textDom" style="padding: 10px; border: 1px dashed #ccc; margin-bottom: 15px;">Teks ini akan berubah</p>
+        <button onclick="ubahWarna()">Ubah Teks & Warna</button>
+
+        <script>
+            function ubahWarna() {
+                let elem = document.getElementById("textDom");
+                elem.style.color = "#c0392b"; /* Merah */
+                elem.innerHTML = "<strong>Teks berubah menjadi Merah menggunakan innerHTML!</strong>";
+            }
+        </script>
+
+        <p style="margin-top: 30px;">Contoh lain pengambilan isi:</p>
+        <p id="teks">Selamat Pagi, ini adalah isi HTML.</p>
+        <button onclick="ambilTeks()">Ambil Teks</button>
+        <p id="hasilAmbil" style="background-color: #ecf0f1; padding: 10px; border-radius: 4px; margin-top: 10px;"></p>
+
+        <script>
+            function ambilTeks() {
+                let isi = document.getElementById("teks").innerHTML;
+                document.getElementById("hasilAmbil").innerText = "Isi elemen (diambil dengan innerHTML): " + isi;
+            }
+        </script>
+    </section>
+
+    <!-- ================== BAGIAN 6: ADD EVENT LISTENER ================== -->
+    <section>
+        <h2>📌 6. addEventListener()</h2>
+        <p><code>addEventListener()</code> memungkinkan Anda menambahkan beberapa event handler ke satu elemen tanpa menimpa yang lain. Ini adalah metode yang direkomendasikan.</p>
+
+        <button id="btnEvent">Klik Saya Dua Kali</button>
+        <p id="hasilEventListener" style="margin-top: 10px;">Pesan:</p>
+
+        <script>
+            let btnEvent = document.getElementById("btnEvent");
+            let hasilEventListener = document.getElementById("hasilEventListener");
+
+            // Event pertama (mengubah teks)
+            btnEvent.addEventListener("click", function() {
+                hasilEventListener.innerHTML += "<li>Event 1: Teks berhasil diupdate!</li>";
+            });
+
+            // Event kedua (simulasi alert, diubah ke pesan)
+            btnEvent.addEventListener("click", function() {
+                hasilEventListener.innerHTML += "<li style='color: #8e44ad;'>Event 2: Log di console dan pesan di layar!</li>";
+                console.log("Event kedua jalan di console! 🚀");
+            });
+        </script>
+    </section>
+
+
+    <!-- ================== RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan JavaScript Dasar</h2>
+        <ul>
+            <li><b>Variable</b> = Menyimpan data (<code>let</code>, <code>const</code>)</li>
+            <li><b>Event</b> = Aksi pengguna, misal klik tombol (<code>click</code>, <code>mouseover</code>)</li>
+            <li><b>DOM</b> = Document Object Model, struktur HTML yang dapat dimanipulasi oleh JS</li>
+            <li><b>innerHTML</b> = Mengambil atau mengubah isi HTML dari elemen</li>
+            <li><b>addEventListener()</b> = Metode modern untuk menambahkan event handler</li>
+            <li><b>Penulisan JS</b> = External, Internal, atau Inline</li>
+        </ul>
+    </section>
+<div class="btn-container">
+        <!-- Menggunakan tag <a> dan konsisten dengan DASAR_CSS.html -->
+        <a href="matericss.html" class="btn-navigate">DASAR CSS</a>
+        <a href="materihtml.html" class="btn-navigate">DASAR HTML</a>
+        <a href="../Index.html" class="btn-navigate">Kembali</a>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Kelas Website</p>
+</footer>
+
+</body>
+</html>

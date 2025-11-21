@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar CSS Dasar</title>
+    <style>
+        /* Variabel Warna */
+        :root {
+            --color-dark-blue: #2c3e50;
+            --color-light-gray: #f4f4f4;
+            --color-button-blue: #007bff;
+            --color-code-bg: #eee;
+            --color-text-dark: #333;
+        }
+
+        /* Reset dan Pengaturan Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--color-light-gray);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: var(--color-text-dark);
+        }
+
+        /* Header (Biru Tua) */
+        header {
+            background-color: #1E3A8A;
+            color: white;
+            padding: 30px 5%;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header .deskripsi {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+        }
+
+        /* Tombol Navigasi di Header */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-navigate {
+            background-color: var(--color-button-blue);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.1s;
+        }
+
+        .btn-navigate:hover {
+            background-color: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        /* Konten Utama (Abu-abu Muda) */
+        main {
+            flex: 1; 
+            padding: 50px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        main section {
+            margin-bottom: 40px;
+            padding: 20px 0;
+        }
+
+        main h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #2980b9; /* Biru yang lebih cerah untuk judul bagian */
+        }
+
+        main p {
+            margin-bottom: 15px;
+        }
+
+        /* Gaya Tabel */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        thead tr {
+            background-color: var(--color-dark-blue);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            background-color: white;
+            vertical-align: top; /* Memastikan konten sel rata atas */
+        }
+
+        tbody tr:nth-child(even) td {
+            background-color: #f9f9f9;
+        }
+
+        /* Gaya Kode */
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #c0392b; /* Warna merah untuk kode inline */
+        }
+
+        pre {
+            background-color: var(--color-code-bg); /* #eee */
+            padding: 15px;
+            overflow-x: auto;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            color: #34495e; /* Warna teks gelap untuk blok kode */
+        }
+        
+        pre code {
+            color: #34495e; /* Mengubah warna kode di dalam blok pre */
+        }
+
+        /* Gaya Output Preview */
+        .output-preview {
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: white;
+            text-align: left;
+            border-radius: 5px;
+        }
+
+        .output-preview h1 {
+            color: blue;
+            text-align: center;
+        }
+        .output-preview p {
+            color: green;
+        }
+        
+        /* Gaya Ringkasan */
+        ul {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 20px;
+        }
+        
+        ul li {
+            background-color: white;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border-left: 4px solid var(--color-button-blue);
+        }
+        
+        /* Footer (Biru Tua) */
+        footer {
+            background-color: #1E3A8A;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsifitas */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            th, td {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Belajar CSS Dasar</h1>
+    <p class="deskripsi">Halaman ini menjelaskan CSS dasar, jenis-jenis penerapan, properti umum, dan contoh kode dalam bentuk tabel agar mudah dipahami</p>
+
+    <!-- Navigasi Tombol di Header -->
+    
+</header>
+
+<main>
+
+    <!-- ================== BAGIAN 1: PENGERTIAN CSS ================== -->
+    <section>
+        <h2>📌 1. Pengertian CSS</h2>
+        <p>CSS (Cascading Style Sheets) digunakan untuk mengatur tampilan halaman web, seperti warna, font, layout, dan efek visual. CSS membuat HTML lebih menarik dan mudah dibaca.</p>
+        <p>Jenis penerapan CSS:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Jenis CSS</th>
+                    <th>Contoh Penulisan</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Inline CSS</td>
+                    <td><code>&lt;p style="color: red;"&gt;Teks&lt;/p&gt;</code></td>
+                    <td>CSS ditulis langsung di atribut style tag HTML.</td>
+                </tr>
+                <tr>
+                    <td>Internal CSS</td>
+                    <td>
+                        <pre>
+&lt;style&gt;
+h1 { color: blue; }
+p { color: green; }
+&lt;/style&gt;
+                        </pre>
+                    </td>
+                    <td>CSS ditulis di dalam tag &lt;style&gt; di bagian &lt;head&gt; dokumen HTML.</td>
+                </tr>
+                <tr>
+                    <td>External CSS</td>
+                    <td><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></td>
+                    <td>CSS ditulis di file .css terpisah dan dihubungkan ke HTML.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ================== BAGIAN 2: PROPERTI CSS UMUM ================== -->
+    <section>
+        <h2>📌 2. Properti CSS Umum</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Properti</th>
+                    <th>Contoh</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>color</td>
+                    <td><code>color: red;</code></td>
+                    <td>Mengatur warna teks pada elemen.</td>
+                </tr>
+                <tr>
+                    <td>background-color</td>
+                    <td><code>background-color: #f2f2f2;</code></td>
+                    <td>Mengatur warna latar belakang elemen.</td>
+                </tr>
+                <tr>
+                    <td>font-family</td>
+                    <td><code>font-family: Arial, sans-serif;</code></td>
+                    <td>Mengatur jenis huruf yang akan digunakan.</td>
+                </tr>
+                <tr>
+                    <td>text-align</td>
+                    <td><code>text-align: center;</code></td>
+                    <td>Mengatur posisi horizontal teks (left, center, right, justify).</td>
+                </tr>
+                <tr>
+                    <td>padding & margin</td>
+                    <td><code>padding: 10px; margin: 20px;</code></td>
+                    <td>Mengatur jarak dalam elemen (padding) dan jarak luar elemen (margin).</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ================== BAGIAN 3: CONTOH KODE CSS ================== -->
+    <section>
+        <h2>📌 3. Contoh Kode CSS (Internal)</h2>
+        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Contoh Internal CSS&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      background-color: #f2f2f2;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      color: blue;
+      text-align: center;
+    }
+    p {
+      color: green;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Judul Website&lt;/h1&gt;
+  &lt;p&gt;Paragraf dengan warna hijau.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+        </pre>
+
+        <h3>Contoh Hasil:</h3>
+        <!-- Preview box yang menampilkan hasil visual dari kode CSS di atas -->
+        <div class="output-preview">
+            <h1>Judul Website</h1>
+            <!-- Warna paragraf disetel di gaya preview agar sesuai dengan contoh kode -->
+            <p style="color: green;">Paragraf dengan warna hijau.</p>
+        </div>
+    </section>
+
+    <!-- ================== RINGKASAN ================== -->
+    <section>
+        <h2>⚡ Ringkasan CSS Dasar</h2>
+        <ul>
+            <li><b>CSS</b> = Digunakan untuk mengatur tampilan halaman web (warna, font, layout).</li>
+            <li><b>Inline CSS</b> = Ditulis langsung di atribut `style` tag HTML.</li>
+            <li><b>Internal CSS</b> = Ditulis di dalam tag `&lt;style&gt;` di bagian `&lt;head&gt;`.</li>
+            <li><b>External CSS</b> = Ditulis di file `.css` terpisah dan dihubungkan.</li>
+            <li><b>Properti umum</b> = `color`, `background-color`, `font-family`, `text-align`, `padding`, `margin`, dan banyak lagi!</li>
+        </ul>
+    </section>
+<div class="btn-container">
+        <!-- Menggunakan tag <a> alih-alih <button> dan location.href untuk navigasi yang lebih standar, tetapi tetap menggunakan styling .btn-navigate -->
+        <a href="materijs.html" class="btn-navigate">DASAR JAVASCRIPT</a>
+        <a href="materihtml.html" class="btn-navigate">DASAR HTML</a>
+        <a href="../Index.html" class="btn-navigate">Kembali</a>
+    </div>
+</main>
+
+
+<footer>
+    <p>&copy; 2025 Kelas Website</p>
+</footer>
+
+</body>
+</html>

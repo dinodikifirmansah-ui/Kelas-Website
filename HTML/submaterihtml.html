@@ -1,0 +1,165 @@
+<!-- ============================= -->
+<!--   INDEX.HTML - NUANSA BIRU ELEGAN, SIMPLE, MODERN  -->
+<!-- ============================= -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi HTML</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#1e88e5;
+      --light-blue:#e3f2fd;
+      --dark-blue:#0d47a1;
+      --primary: #1e3a8a; /* Biru Navy Elegan */
+      --secondary: #3b82f6; /* Biru Cerah */
+      --light: #e0ecff;
+      --text: #0f172a;
+      --radius: 22px;
+      --shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Inter', sans-serif;
+    }
+
+    body{
+      background:#f7faff;
+      color:var(--text);
+    }
+    /* Header */
+    header{
+      width:100%;
+      padding:20px 40px;
+      background:var(--primary);
+      color:white;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      box-shadow:var(--shadow);
+    }
+.logo{
+      font-size:26px;
+      font-weight:700;
+      letter-spacing:-1px;
+    }
+
+    nav a{
+      margin-left:25px;
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      font-weight:500;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      color: var(--dark-blue);
+    }
+
+    .card-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: 0.2s;
+      text-decoration: none;
+      color: #0d1b2a;
+      border-left: 6px solid var(--blue);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+      border-left: 6px solid var(--dark-blue);
+    }
+
+    .card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--dark-blue);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #444;
+    }
+        .footer{
+      text-align:center;
+      padding:40px;
+      background:var(--primary);
+      color:#f7faff;
+      margin-top:50px;
+    }
+    /* Responsifitas Tombol */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Kelas Website</div>
+    <nav>
+      <a href="../index.html">Beranda</a>
+      <a href="./html/html.html">HTML</a>
+      <a href="../CSS/matericss.html">CSS</a>
+      <a href="../JS/materijs.html">JavaScript</a>
+
+    </nav>
+  </header>
+  <div class="container">
+    <h1>📘 Materi HTML</h1>
+
+    <div class="card-list">
+      <a class="card" href="strukturdasar.html">
+        <h3>Pengertian dan Struktur Dasar HTML</h3><p>Pengenalan dasar HTML dan Struktur teks HTML</p></a>
+
+      <a class="card" href="elemenattribut.html">
+        <h3>Elemen HTML dan Atribut HTML</h3><p>Apa itu elemen dan Attribut</p></a>
+
+      <a class="card" href="materihtml.html">
+        <h3>Heading & Paragraf</h3><p>Membuat Judul halaman dan Paragraf</p></a>
+
+      <a class="card" href="materihtml2.html">
+        <h3>Link dan Gambar</h3><p>Membuat tautan dan Menampilkan Gambar</p></a>
+
+      <a class="card" href="materihtml3.html">
+        <h3>List dan Table</h3><p>Daftar OL dan UL dan Tabel</p></a>
+
+      <a class="card" href="materihtml4.html">
+        <h3>Formulir dan Layout</h3><p>Input form dan Elemen semantik modern</p></a>
+
+    </div>
+  </div>
+
+  <footer class="footer">© 2025 Kelas Website – Rekayasa Perangkat Lunak SMKN 1 Gending</footer>
+</body>
+</html>

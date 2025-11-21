@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML Dasar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>Belajar HTML Dasar</h1>
+        <p>Halaman ini menjelaskan tag HTML, atribut, dan struktur dasar dalam bentuk tabel dan contoh kode agar lebih mudah dipahami.</p>
+    </header>
+
+    <main class="main-content">
+        
+        <section class="material-section">
+            
+            <h3>✨ 1. Tag HTML</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jenis Tag</th>
+                        <th>Contoh</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Heading</td><td>&lt;h1&gt; sampai &lt;h6&gt;</td><td>Untuk judul, h1 terbesar sampai h6 terkecil</td></tr>
+                    <tr><td>Paragraf</td><td>&lt;p&gt;</td><td>Membuat paragraf teks</td></tr>
+                    <tr><td>Teks Tebal/Miring</td><td>&lt;b&gt;, &lt;i&gt;, &lt;u&gt;</td><td>Membuat teks tebal, miring, atau digarisbawahi</td></tr>
+                    <tr><td>Gambar</td><td>&lt;img&gt;</td><td>Menampilkan gambar</td></tr>
+                    <tr><td>Link</td><td>&lt;a&gt;</td><td>Membuat hyperlink</td></tr>
+                    <tr><td>Daftar</td><td>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</td><td>Untuk membuat daftar poin</td></tr>
+                    <tr><td>Tabel</td><td>&lt;table&gt;, &lt;tr&gt;, &lt;td&gt;, &lt;th&gt;</td><td>Menampilkan data dalam bentuk tabel</td></tr>
+                    <tr><td>Formulir</td><td>&lt;form&gt;, &lt;input&gt;, &lt;button&gt;, &lt;textarea&gt;, &lt;select&gt;</td><td>Untuk input data dari pengguna</td></tr>
+                    <tr><td>Div & Span</td><td>&lt;div&gt;, &lt;span&gt;</td><td>Div = blok, Span = inline</td></tr>
+                </tbody>
+            </table>
+
+            <h3>✨ 2. Atribut HTML</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Atribut</th>
+                        <th>Contoh</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>id</td><td>id="paragraf1"</td><td>Identitas unik untuk elemen</td></tr>
+                    <tr><td>class</td><td>class="highlight"</td><td>Pengelompokan elemen untuk CSS/JS</td></tr>
+                    <tr><td>src</td><td>src="gambar.jpg"</td><td>Sumber file gambar</td></tr>
+                    <tr><td>href</td><td>href="https://google.com"</td><td>Alamat link</td></tr>
+                    <tr><td>alt</td><td>alt="Contoh Gambar"</td><td>Teks alternatif untuk gambar</td></tr>
+                    <tr><td>width & height</td><td>width="150" height="150"</td><td>Ukuran elemen, biasanya gambar</td></tr>
+                    <tr><td>style</td><td>style="color: red;"</td><td>Menambahkan CSS langsung</td></tr>
+                    <tr><td>title</td><td>title="Buka Google"</td><td>Tooltip saat kursor diarahkan</td></tr>
+                </tbody>
+            </table>
+
+            <h4 style="margin-top: 30px; color: var(--color-text-dark);">Contoh penggunaan atribut:</h4>
+            <div class="code-example">
+                <code>
+&lt;img src="https://via.placeholder.com/150" alt="Contoh Gambar"&gt;
+&lt;a href="https://google.com" target="_blank" title="Buka Google"&gt;Klik ke Google&lt;/a&gt;
+&lt;p id="paragraf1" class="highlight"&gt;Ini teks dengan atribut id & class.&lt;/p&gt;
+&lt;p style="color: red;"&gt;Teks ini berwarna merah&lt;/p&gt;
+                </code>
+            </div>
+
+        </section>
+
+        <div class="button-container" style="margin-bottom: 40px;">
+            <a href="matericss.html" class="btn">DASAR CSS</a>
+            <a href="materijs.html" class="btn">DASAR JAVASCRIPT</a>
+            <a href="../index.html" class="btn">Kembali</a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 Kelas Website</p>
+    </footer>
+
+</body>
+</html>
